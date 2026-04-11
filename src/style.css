@@ -871,7 +871,10 @@ p {
   }
 }
 
-@keyframes flicker {
-  0% { opacity: 0.5; }
-  100% { opacity: 1; }
+.logo-particle {
+  position: absolute;
+  animation: fall 3s linear infinite, flicker 0.02s ease-in-out infinite alternate;
+  user-select: none;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 10px #FF4500) drop-shadow(0 0 20px #FF6347) drop-shadow(0 0 30px #E50914);
 }

@@ -11,15 +11,19 @@ function App() {
   const [particles, setParticles] = useState([]);
   const [activeSection, setActiveSection] = useState(null);
 
-  // Generate Matrix-style binary particles
-  const matrixParticles = Array.from({ length: 80 }, (_, i) => ({
-    id: i,
-    left: (Math.floor(Math.random() * 25) * 4) + '%', // 25 columns
-    delay: Math.random() * 4 + 's',
-    size: (Math.random() * 20 + 12) + 'px', // Larger sizes 12-32px
-    duration: (Math.random() * 3 + 3) + 's', // 3-6s duration
-    digit: Math.random() > 0.5 ? '1' : '0'
-  }));
+  // Generate Matrix-style particles (binary + occasional logos)
+  const matrixParticles = Array.from({ length: 80 }, (_, i) => {
+    const isLogo = Math.random() < 0.08; // 8% chance for logo
+    return {
+      id: i,
+      left: (Math.floor(Math.random() * 25) * 4) + '%',
+      delay: Math.random() * 4 + 's',
+      size: isLogo ? (Math.random() * 40 + 30) + 'px' : (Math.random() * 20 + 12) + 'px', // Larger for logos
+      duration: (Math.random() * 3 + 3) + 's',
+      type: isLogo ? 'logo' : 'binary',
+      digit: isLogo ? null : (Math.random() > 0.5 ? '1' : '0')
+    };
+  });
 
   const launchMenu = () => {
     const newParticles = Array.from({ length: 22 }, (_, id) => {
@@ -59,15 +63,23 @@ function App() {
         {matrixParticles.map(particle => (
           <div
             key={particle.id}
-            className="binary-particle"
+            className={particle.type === 'logo' ? 'logo-particle' : 'binary-particle'}
             style={{
               left: particle.left,
               animationDelay: particle.delay,
               animationDuration: particle.duration,
-              fontSize: particle.size
+              fontSize: particle.size,
+              width: particle.type === 'logo' ? particle.size : 'auto',
+              height: particle.type === 'logo' ? particle.size : 'auto'
             }}
           >
-            {particle.digit}
+            {particle.type === 'binary' ? particle.digit : (
+              <img
+                src="/images/logo/Logo_SuperBite.png"
+                alt="Super Bite Logo"
+                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              />
+            )}
           </div>
         ))}
       </div>
