@@ -13,14 +13,14 @@ function App() {
       <header className="hero-section">
         <div className="hero-content">
           <span className="eyebrow">Bem-vindo ao Super Byte</span>
-          <h1>O MELHOR SABOR DE VOLTA REDONDA</h1>
+          <h1>ROBÓTICA | GAMES | PROGRAMAÇÃO</h1>
           <p>
-            Experimente lanches crocantes, molhos especiais e combinações feitas para
-            conquistar seu paladar. Entrega rápida e qualidade em cada mordida.
+            Inserindo crianças e jovens no mundo da Tecnologia! Super Byte VR oferece cursos de Robótica,
+            Criação de Jogos e Programação. Desenvolvendo o futuro, um aluno por vez.
           </p>
           <div className="hero-actions">
-            <a href="#menu" className="button primary">🛒 Ver Cardápio</a>
-            <a href="#contato" className="button secondary">💬 Fale Conosco</a>
+            <a href="#menu" className="button primary">📚 Conheça os Cursos</a>
+            <a href="#contato" className="button secondary">💬 Contato</a>
           </div>
         </div>
       </header>
@@ -28,8 +28,8 @@ function App() {
       <main>
         {/* GALERIA DO INSTAGRAM */}
         <section id="menu" className="section section-menu">
-          <h2>📸 Galeria - Nossas Criações</h2>
-          <p>Veja os melhores momentos do Super Byte direto do Instagram:</p>
+          <h2>📸 Projetos e Criações dos Alunos</h2>
+          <p>Confira os melhores trabalhos e momentos dos nossos criadores em desenvolvimento:</p>
           <div className="gallery">
             <div className="gallery-item">
               <img src="/fotosdoinstagram/foto1.jpg" alt="Prato 1" onError={(e) => e.target.style.display = 'none'} />
@@ -55,33 +55,33 @@ function App() {
           </p>
         </section>
 
-        {/* SEÇÃO DE CARDÁPIO */}
+        {/* SEÇÃO DE CURSOS */}
         <section className="section section-menu">
-          <h2>🍔 Nosso Cardápio</h2>
+          <h2>🚀 Nossos Cursos e Especialidades</h2>
           <div className="cards-grid">
             <article className="card">
-              <h3>Combo Super</h3>
-              <p>Hambúrguer artesanal, batata frita crocante e refrigerante. A combinação perfeita para sua fome.</p>
+              <h3>🤖 Robótica</h3>
+              <p>Aprenda a programar robôs, entenda circuitos eletrônicos e desenvolva soluções criativas para problemas reais.</p>
             </article>
             <article className="card">
-              <h3>Porção Crocante</h3>
-              <p>Seleção premium de fritas, nuggets suculentos e molho caseiro que faz a diferença.</p>
+              <h3>🎮 Criação de Jogos</h3>
+              <p>Desenvolva seus próprios jogos, aprenda game design e programação do zero até games complexos.</p>
             </article>
             <article className="card">
-              <h3>Delícia Vegana</h3>
-              <p>Hambúrguer com proteína vegetal, salada fresca e molho especial. Sabor e consciência.</p>
+              <h3>💻 Programação</h3>
+              <p>Domina Python, JavaScript, C++ e outras linguagens. Do iniciante ao avançado com projetos práticos.</p>
             </article>
             <article className="card">
-              <h3>Doce Tentação</h3>
-              <p>Sobremesas artesanais que completam perfeitamente sua experiência no Super Byte.</p>
+              <h3>🎨 Desenvolvimento Web</h3>
+              <p>Crie sites incríveis com HTML, CSS, React e JavaScript. Torne-se um desenvolvedor web profissional.</p>
             </article>
             <article className="card">
-              <h3>Bebidas Premium</h3>
-              <p>Refrigerantes, sucos naturais e bebidas especiais para acompanhar seu lanche favorito.</p>
+              <h3>🔧 Eletrônica Digital</h3>
+              <p>Entenda componentes, circuitos e IoT. Projetos hands-on que conectam o mundo digital ao físico.</p>
             </article>
             <article className="card">
-              <h3>Promoção do Dia</h3>
-              <p>Desconto especial em combos selecionados. Consulte nosso cardápio completo no WhatsApp!</p>
+              <h3>👥 Aulas Personalizadas</h3>
+              <p>Programas adaptados conforme seu ritmo e interesse. Desde iniciantes até preparação para competições tech.</p>
             </article>
           </div>
         </section>
@@ -89,60 +89,60 @@ function App() {
         {/* SEÇÃO SOBRE */}
         <section className="section section-about">
           <div>
-            <h2>⚡ Por que escolher o Super Byte?</h2>
+            <h2>⚡ Por que escolher a Super Byte?</h2>
             <p>
-              Somos uma lanchonete moderna e descontraída que leva o sabor e a qualidade muito a sério. 
-              Ingredientes frescos, preparo rápido e um atendimento pensado para quem ama comida com estilo.
-              Faça seu pedido pelo site, WhatsApp ou venha nos visitar em Volta Redonda!
+              Somos um centro de tecnologia dedicado a inspirar a próxima geração de inovadores e programadores.
+              Com instrutores experientes, equipamento de ponta e uma comunidade vibrante, transformamos crianças
+              e jovens em criadores de tecnologia. Seu futuro começa aqui em Volta Redonda!
             </p>
           </div>
           <div className="feature-list">
             <div className="feature-item">
-              <strong>⚡ Entrega Rápida</strong>
-              <span>Pedidos prontos em poucos minutos. Qualidade sem demora.</span>
+              <strong>👨‍🏫 Instrutores Experientes</strong>
+              <span>Profissionais com experiência em mercado de tech e paixão por ensinar.</span>
             </div>
             <div className="feature-item">
-              <strong>🔥 Sabores Exclusivos</strong>
-              <span>Receitas criativas pensadas para conquistar seu paladar.</span>
+              <strong>🛠️ Hands-On & Projetos Reais</strong>
+              <span>Aprenda fazendo. Cada aluno trabalha em projetos práticos e desafiadores.</span>
             </div>
             <div className="feature-item">
-              <strong>🎉 Promoções Especiais</strong>
-              <span>Descontos incríveis para clientes do site e Apps.</span>
+              <strong>🏆 Comunidade Tech</strong>
+              <span>Faça parte de uma rede de criadores, participando de competições e eventos.</span>
             </div>
             <div className="feature-item">
-              <strong>👨‍🍳 Preparo Artesanal</strong>
-              <span>Cada prato é feito com cuidado e dedicação do nosso chef.</span>
+              <strong>🚀 Currículo Atualizado</strong>
+              <span>Siga as tendências do mercado com conteúdo sempre renovado e atual.</span>
             </div>
           </div>
         </section>
 
         {/* SEÇÃO CONTATO */}
         <section id="contato" className="section section-contact">
-          <h2>📱 Entre em Contato</h2>
-          <p>Envie seu pedido, tire suas dúvidas ou venha nos visitar no coração de Volta Redonda!</p>
+          <h2>📱 Entre em Contato Conosco</h2>
+          <p>Tire suas dúvidas, conheça nossos cursos ou agende uma aula introdutória gratuita!</p>
           <div className="contact-cards">
             <div className="contact-card">
               <strong>💬 WhatsApp</strong>
-              <span>(24) 99999-9999</span>
+              <a href="https://wa.me/5524999927645" target="_blank" rel="noopener noreferrer"><span>(24) 99992-7645</span></a>
             </div>
             <div className="contact-card">
               <strong>📸 Instagram</strong>
-              <span>@superbyte_voltaredonda</span>
+              <a href="https://instagram.com/superbyte_voltaredonda" target="_blank" rel="noopener noreferrer"><span>@superbyte_voltaredonda</span></a>
             </div>
             <div className="contact-card">
               <strong>📍 Localização</strong>
-              <span>Volta Redonda, RJ</span>
+              <span>Avenida Paulo de Frontin, 267<br/>Aterrado, Volta Redonda - RJ</span>
             </div>
             <div className="contact-card">
               <strong>🕐 Horário</strong>
-              <span>Seg-Dom: 10h às 23h</span>
+              <span>Terça a Sábado<br/>Agende sua aula online!</span>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="footer">
-        <p>© 2026 Super Byte - O Melhor Sabor de Volta Redonda | Todos os direitos reservados</p>
+        <p>© 2026 Super Byte VR - Robótica, Games e Programação | Todos os direitos reservados</p>
         <p style={{ fontSize: '0.85rem', marginTop: '8px', opacity: 0.7 }}>
           Desenvolvido com ❤️ em React + Vite
         </p>

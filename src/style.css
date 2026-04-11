@@ -323,6 +323,17 @@ p {
   margin-top: var(--spacing-sm);
 }
 
+.contact-card a {
+  color: var(--primary-red-light);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.contact-card a:hover {
+  color: var(--white-neutral);
+  text-decoration: underline;
+}
+
 /* ============================================
    GALERIA DE FOTOS
    ============================================ */
