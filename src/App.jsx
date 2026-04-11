@@ -4,8 +4,8 @@ function App() {
       {/* HEADER COM LOGO */}
       <header className="header">
         <div className="logo-section">
-          <img src="/logo/Logo_SuperBite.PNG" alt="Super Byte Logo" />
-          <div className="logo-text">SUPER BYTE</div>
+          <img src="/logo/Logo_SuperBite.png" alt="Super Byte Logo" className="logo-img" />
+          <div className="logo-text">SUPER BYTE VR</div>
         </div>
       </header>
 

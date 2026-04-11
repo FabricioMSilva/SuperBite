@@ -92,9 +92,17 @@ a:hover {
   gap: var(--spacing-md);
 }
 
-.logo-section img {
-  height: 60px;
-  filter: drop-shadow(0 0 8px rgba(229, 9, 20, 0.5));
+.logo-img {
+  height: 70px;
+  width: auto;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 12px rgba(229, 9, 20, 0.6));
+  transition: all 0.3s ease;
+}
+
+.logo-img:hover {
+  filter: drop-shadow(0 0 20px rgba(229, 9, 20, 0.8)) brightness(1.1);
+  transform: scale(1.05);
 }
 
 .logo-text {
