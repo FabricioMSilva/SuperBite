@@ -95,10 +95,10 @@ a:hover {
 }
 
 .logo-img {
-  height: clamp(80px, 20vw, 450px);
+  height: clamp(160px, 40vw, 550px);
   width: auto;
   border-radius: 50%;
-  filter: drop-shadow(0 0 12px rgba(229, 9, 20, 0.6));
+  filter: drop-shadow(0 0 12px rgba(229, 9, 20));
   transition: all 0.3s ease;
 }
 
@@ -141,7 +141,7 @@ a:hover {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  opacity: 0.15;
+  opacity: 0.35;
   z-index: 0;
   pointer-events: none;
 }
