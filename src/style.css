@@ -99,19 +99,25 @@ a:hover {
 .logo-section::before {
   content: '';
   position: absolute;
-  inset: -30px;
+  inset: -40px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 82, 45, 0.36), rgba(255, 56, 20, 0.15) 40%, transparent 72%);
-  filter: blur(18px);
+  background: radial-gradient(circle, rgba(255, 84, 52, 0.45), rgba(255, 36, 10, 0.18) 38%, transparent 68%);
+  filter: blur(30px);
   opacity: 1;
   pointer-events: none;
 }
 
 .logo-img {
-  width: clamp(240px, 22vw, 320px);
+  width: clamp(280px, 28vw, 360px);
   height: auto;
-  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.45));
+  border-radius: 4px;
+  filter: drop-shadow(0 0 38px rgba(255, 255, 255, 0.5));
   transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo-img:hover {
+  filter: drop-shadow(0 0 48px rgba(255, 255, 255, 0.65));
+  transform: scale(1.02);
 }
 
 .logo-img:hover {
@@ -130,11 +136,11 @@ a:hover {
 }
 
 .hero-section {
-  padding: var(--spacing-xxl) var(--spacing-lg);
+  padding: calc(var(--spacing-xxl) * 0.85) var(--spacing-lg) var(--spacing-lg);
   border-radius: 40px;
-  background: linear-gradient(180deg, rgba(16, 16, 16, 0.98), rgba(8, 8, 8, 0.98));
+  background: linear-gradient(180deg, rgba(14, 14, 14, 0.98), rgba(6, 6, 6, 0.98));
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 60px 140px rgba(0, 0, 0, 0.55);
   margin-bottom: var(--spacing-xl);
   text-align: center;
   position: relative;
@@ -145,10 +151,22 @@ a:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 8%, rgba(255, 85, 35, 0.22), transparent 24%),
-              radial-gradient(circle at 15% 18%, rgba(255, 60, 40, 0.18), transparent 11%),
-              radial-gradient(circle at 85% 12%, rgba(255, 80, 20, 0.14), transparent 10%);
+  background: radial-gradient(circle at 50% 5%, rgba(255, 90, 35, 0.25), transparent 20%),
+              radial-gradient(circle at 30% 10%, rgba(255, 40, 20, 0.14), transparent 8%),
+              radial-gradient(circle at 70% 10%, rgba(255, 75, 35, 0.12), transparent 8%);
   opacity: 1;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 22%, rgba(255, 255, 255, 0.08), transparent 2.8%),
+                    radial-gradient(circle at 80% 18%, rgba(255, 100, 40, 0.09), transparent 5%),
+                    radial-gradient(circle at 60% 38%, rgba(255, 90, 35, 0.06), transparent 4%),
+                    radial-gradient(circle at 40% 72%, rgba(255, 75, 20, 0.05), transparent 4%);
   z-index: 0;
   pointer-events: none;
 }
