@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
 import { Cursos } from './components/Cursos';
@@ -13,17 +13,22 @@ function App() {
   const [currentLogo, setCurrentLogo] = useState(null);
   const [spaceshipPosition, setSpaceshipPosition] = useState(50); // percentage
   const [laserActive, setLaserActive] = useState(false);
+  const [laserStyle, setLaserStyle] = useState(null);
   const [explosion, setExplosion] = useState(null);
+  const spaceshipRef = useRef(null);
+  const logoRef = useRef(null);
 
   // Generate binary particles
-  const binaryParticles = Array.from({ length: 80 }, (_, i) => ({
-    id: i,
-    left: (Math.floor(Math.random() * 25) * 4) + '%',
-    delay: Math.random() * 4 + 's',
-    size: (Math.random() * 20 + 12) + 'px',
-    duration: (Math.random() * 3 + 3) + 's',
-    digit: Math.random() > 0.5 ? '1' : '0'
-  }));
+  const [binaryParticles] = useState(() =>
+    Array.from({ length: 80 }, (_, i) => ({
+      id: i,
+      left: (Math.floor(Math.random() * 25) * 4) + '%',
+      delay: Math.random() * 5 + 's',
+      size: (Math.random() * 10 + 10) + 'px',
+      duration: (Math.random() * 2.5 + 4.5) + 's',
+      digit: Math.random() > 0.5 ? '1' : '0'
+    }))
+  );
 
   // Spawn next logo
   const spawnLogo = () => {
@@ -50,7 +55,17 @@ function App() {
       if (progress >= 0.5 && progress < 0.6 && !laserActive) { // 50% height
         setLaserActive(true);
       } else if (progress >= 0.6 && laserActive) { // 60% height
-        setExplosion({ left: currentLogo.left, top: '60%' });
+        const logoElement = logoRef.current;
+
+        if (logoElement) {
+          const logoRect = logoElement.getBoundingClientRect();
+
+          setExplosion({
+            left: `${logoRect.left + logoRect.width / 2}px`,
+            top: `${logoRect.top + logoRect.height / 2}px`
+          });
+        }
+
         setCurrentLogo(null);
         setLaserActive(false);
         setTimeout(() => {
@@ -68,6 +83,45 @@ function App() {
   useEffect(() => {
     spawnLogo();
   }, []);
+
+  useEffect(() => {
+    if (!currentLogo) {
+      setLaserStyle(null);
+      return;
+    }
+
+    let animationFrameId;
+
+    const updateLaserPosition = () => {
+      const spaceshipElement = spaceshipRef.current;
+      const logoElement = logoRef.current;
+
+      if (spaceshipElement && logoElement) {
+        const spaceshipRect = spaceshipElement.getBoundingClientRect();
+        const logoRect = logoElement.getBoundingClientRect();
+
+        const startX = spaceshipRect.left + spaceshipRect.width / 2;
+        const startY = spaceshipRect.top + spaceshipRect.height / 2;
+        const endX = logoRect.left + logoRect.width / 2;
+        const endY = logoRect.top + logoRect.height / 2;
+        const deltaX = endX - startX;
+        const deltaY = endY - startY;
+
+        setLaserStyle({
+          left: `${startX}px`,
+          top: `${startY}px`,
+          width: `${Math.hypot(deltaX, deltaY)}px`,
+          '--laser-angle': `${Math.atan2(deltaY, deltaX)}rad`
+        });
+      }
+
+      animationFrameId = requestAnimationFrame(updateLaserPosition);
+    };
+
+    animationFrameId = requestAnimationFrame(updateLaserPosition);
+
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [currentLogo, spaceshipPosition]);
 
   const launchMenu = () => {
     const newParticles = Array.from({ length: 22 }, (_, id) => {
@@ -120,6 +174,7 @@ function App() {
         ))}
         {currentLogo && (
           <div
+            ref={logoRef}
             className="logo-particle"
             style={{
               left: currentLogo.left,
@@ -143,12 +198,24 @@ function App() {
               top: explosion.top
             }}
           >
-            💥
+            <span className="explosion-core"></span>
+            <span className="explosion-ring"></span>
+            <span className="explosion-spark explosion-spark-a"></span>
+            <span className="explosion-spark explosion-spark-b"></span>
+            <span className="explosion-spark explosion-spark-c"></span>
+            <span className="explosion-spark explosion-spark-d"></span>
           </div>
         )}
       </div>
+      {laserStyle && (
+        <div
+          className={`laser-beam ${laserActive ? 'active' : ''}`}
+          style={laserStyle}
+        ></div>
+      )}
       <div className="spaceship-container">
         <div
+          ref={spaceshipRef}
           className="spaceship"
           style={{
             left: spaceshipPosition + '%',
@@ -158,12 +225,11 @@ function App() {
           <div className="spaceship-body"></div>
           <div className="spaceship-wing"></div>
           <div className="spaceship-cockpit"></div>
-          <div className={`laser-beam ${laserActive ? 'active' : ''}`}></div>
         </div>
       </div>
       <AnimatePresence mode="wait">
         {activeSection === null ? (
-          <div key="header">
+          <div key="header" className="page-view">
             <Header
               menuOpen={menuOpen}
               particles={particles}
@@ -173,7 +239,7 @@ function App() {
             <Footer />
           </div>
         ) : (
-          <main key={activeSection}>
+          <main key={activeSection} className="page-view">
             {activeSection === 'cursos' && <Cursos onBack={handleBack} />}
             {activeSection === 'empresa' && <Empresa onBack={handleBack} />}
             {activeSection === 'contato' && <Contato onBack={handleBack} />}

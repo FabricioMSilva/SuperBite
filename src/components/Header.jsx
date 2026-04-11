@@ -1,17 +1,12 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { AnimatedTitle } from './AnimatedTitle';
+import { LogoSection } from './LogoSection';
 
 export function Header({ menuOpen, particles, onLaunchMenu, onNavigate }) {
   return (
     <header className="hero-section">
       <div className="hero-content">
-        <div className="logo-section">
-          <img
-            src="/images/logo/Logo_SuperBite.png"
-            alt="Super Byte Logo"
-            className="logo-img"
-          />
-        </div>
+        <LogoSection />
         <span className="eyebrow">Bem-vindo ao Super Byte</span>
         <AnimatedTitle />
         <p>

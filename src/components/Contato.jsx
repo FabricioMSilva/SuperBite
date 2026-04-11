@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { BackButton } from './BackButton';
 
 export function Contato({ onBack }) {
   const contactData = [
@@ -22,7 +23,7 @@ export function Contato({ onBack }) {
     {
       emoji: '🕐',
       title: 'Horário',
-      content: 'Terça a Sábado - Agende sua aula online!'
+      content: 'Segunda a Sábado - Agende sua aula online!'
     }
   ];
 
@@ -34,14 +35,7 @@ export function Contato({ onBack }) {
       exit={{ opacity: 0, y: 24 }}
       transition={{ duration: 0.45 }}
     >
-      <motion.button
-        className="btn-back"
-        onClick={onBack}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        ← Voltar
-      </motion.button>
+      <BackButton onClick={onBack} />
       <h2>📱 Entre em Contato Conosco</h2>
       <p>Tire suas dúvidas, conheça nossos cursos ou agende uma aula introdutória gratuita!</p>
       <div className="contact-cards">

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { BackButton } from './BackButton';
 
 export function Empresa({ onBack }) {
   const features = [
@@ -32,14 +33,7 @@ export function Empresa({ onBack }) {
       exit={{ opacity: 0, y: 24 }}
       transition={{ duration: 0.45 }}
     >
-      <motion.button
-        className="btn-back"
-        onClick={onBack}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        ← Voltar
-      </motion.button>
+      <BackButton onClick={onBack} />
       <div>
         <h2>⚡ Por que escolher a Super Byte?</h2>
         <p>

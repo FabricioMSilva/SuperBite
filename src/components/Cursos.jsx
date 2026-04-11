@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { BackButton } from './BackButton';
 
 export function Cursos({ onBack }) {
   const coursesData = [
@@ -48,14 +49,7 @@ export function Cursos({ onBack }) {
       exit={{ opacity: 0, y: 24 }}
       transition={{ duration: 0.45 }}
     >
-      <motion.button
-        className="btn-back"
-        onClick={onBack}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        ← Voltar
-      </motion.button>
+      <BackButton onClick={onBack} />
       <h2>🚀 Nossos Cursos e Especialidades</h2>
       <div className="cards-grid">
         {coursesData.map((course, idx) => (
