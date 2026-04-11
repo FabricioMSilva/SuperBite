@@ -13,7 +13,7 @@ function App() {
           
         </div>
           <span className="eyebrow">Bem-vindo ao Super Byte</span>
-          <h1>ROBÓTICA | GAMES | PROGRAMAÇÃO</h1>
+          <h1>ROBÓTICA | GAMES |<br />Desenvolvimento Web</h1>
           <p>
             Inserindo crianças e jovens no mundo da Tecnologia! Super Byte VR oferece cursos de Robótica,
             Criação de Jogos e Programação. Desenvolvendo o futuro, um aluno por vez.
