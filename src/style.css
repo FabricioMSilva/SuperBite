@@ -233,6 +233,7 @@ h1 {
   align-items: center;
   justify-content: center;
   margin: var(--spacing-md) 0;
+  overflow: hidden;
 }
 
 .animated-title {
@@ -245,19 +246,32 @@ h1 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: blink 2s ease-in-out infinite alternate;
+  animation: blinkSmooth 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
   letter-spacing: -1px;
   text-transform: uppercase;
+  will-change: opacity, filter, text-shadow;
 }
 
-@keyframes blink {
-  from {
-    opacity: 0.2;
-    text-shadow: 0 0 5px rgba(255, 60, 0, 0.4);
+@keyframes blinkSmooth {
+  0% {
+    opacity: 0.3;
+    text-shadow: 0 0 5px rgba(255, 60, 0, 0.2);
   }
-  to {
+  25% {
+    opacity: 1;
+    text-shadow: 0 0 20px rgba(255, 60, 0, 0.6);
+  }
+  50% {
     opacity: 1;
     text-shadow: 0 0 25px rgba(255, 60, 0, 1);
+  }
+  75% {
+    opacity: 1;
+    text-shadow: 0 0 20px rgba(255, 60, 0, 0.6);
+  }
+  100% {
+    opacity: 0.3;
+    text-shadow: 0 0 5px rgba(255, 60, 0, 0.2);
   }
 }
 

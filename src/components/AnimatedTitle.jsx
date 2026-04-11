@@ -9,9 +9,32 @@ export function AnimatedTitle() {
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % cursos.length);
-    }, 2000);
+    }, 2500);
     return () => clearInterval(interval);
   }, []);
+
+  const containerVariants = {
+    enter: {
+      opacity: 0,
+      filter: 'blur(8px)'
+    },
+    center: {
+      opacity: 1,
+      filter: 'blur(0px)',
+      transition: {
+        duration: 0.8,
+        ease: 'easeOut'
+      }
+    },
+    exit: {
+      opacity: 0,
+      filter: 'blur(8px)',
+      transition: {
+        duration: 0.6,
+        ease: 'easeIn'
+      }
+    }
+  };
 
   return (
     <div className="animated-title-container">
@@ -19,10 +42,10 @@ export function AnimatedTitle() {
         <motion.h1
           key={index}
           className="animated-title"
-          initial={{ opacity: 0.2, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0.2, y: -12 }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          variants={containerVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
         >
           {cursos[index]}
         </motion.h1>
