@@ -13,12 +13,12 @@ function App() {
 
   // Generate Matrix-style particles (binary + occasional logos)
   const matrixParticles = Array.from({ length: 80 }, (_, i) => {
-    const isLogo = Math.random() < 0.04; // 4% chance for logo (less frequent)
+    const isLogo = Math.random() < 0.025; // 2.5% chance for logo (even less frequent)
     return {
       id: i,
-      left: (Math.floor(Math.random() * 25) * 4) + '%',
+      left: isLogo ? Math.random() * 90 + '% ' : (Math.floor(Math.random() * 25) * 4) + '%', // Random positions for logos, columns for binary
       delay: Math.random() * 4 + 's',
-      size: isLogo ? (Math.random() * 80 + 60) + 'px' : (Math.random() * 20 + 12) + 'px', // 2x larger for logos (60-140px)
+      size: isLogo ? (Math.random() * 80 + 60) + 'px' : (Math.random() * 20 + 12) + 'px',
       duration: (Math.random() * 3 + 3) + 's',
       type: isLogo ? 'logo' : 'binary',
       digit: isLogo ? null : (Math.random() > 0.5 ? '1' : '0')
