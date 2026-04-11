@@ -34,7 +34,8 @@ function App() {
       startTime: Date.now()
     };
     setCurrentLogo(newLogo);
-    setSpaceshipPosition(parseFloat(newLogo.left)); // Move spaceship under logo
+    // Spaceship slides to new position
+    setSpaceshipPosition(parseFloat(newLogo.left));
   };
 
   // Check logo position
@@ -46,21 +47,20 @@ function App() {
       const duration = 3; // match CSS duration
       const progress = elapsed / duration;
 
-      if (progress >= 0.6 && !laserActive) { // 60% height
+      if (progress >= 0.5 && progress < 0.6 && !laserActive) { // 50% height
         setLaserActive(true);
+      } else if (progress >= 0.6 && laserActive) { // 60% height
+        setExplosion({ left: currentLogo.left, top: '60%' });
+        setCurrentLogo(null);
+        setLaserActive(false);
         setTimeout(() => {
-          setExplosion({ left: currentLogo.left, top: '60%' });
-          setCurrentLogo(null);
-          setLaserActive(false);
-          setTimeout(() => {
-            setExplosion(null);
-            spawnLogo(); // Spawn next logo
-          }, 1000);
-        }, 500); // Laser duration
+          setExplosion(null);
+          spawnLogo(); // Spawn next logo after 1.2s
+        }, 1200);
       }
     };
 
-    const interval = setInterval(checkPosition, 100);
+    const interval = setInterval(checkPosition, 50); // More frequent checks
     return () => clearInterval(interval);
   }, [currentLogo, laserActive]);
 
@@ -152,7 +152,7 @@ function App() {
           className="spaceship"
           style={{
             left: spaceshipPosition + '%',
-            animation: laserActive ? 'none' : 'spaceship-move 8s ease-in-out infinite'
+            animation: 'none' // Disable default animation when repositioning
           }}
         >
           <div className="spaceship-body"></div>
