@@ -140,7 +140,7 @@ a:hover {
 .hero-section {
   padding: calc(var(--spacing-xxl) * 0.85) var(--spacing-lg) var(--spacing-lg);
   border-radius: 40px;
-  background: linear-gradient(180deg, rgba(14, 14, 14, 0.98), rgba(6, 6, 6, 0.98));
+  background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 60px 140px rgba(0, 0, 0, 0.55);
   margin-bottom: var(--spacing-xl);
@@ -153,9 +153,7 @@ a:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 5%, rgba(255, 90, 35, 0.25), transparent 20%),
-              radial-gradient(circle at 30% 10%, rgba(255, 40, 20, 0.14), transparent 8%),
-              radial-gradient(circle at 70% 10%, rgba(255, 75, 35, 0.12), transparent 8%);
+  background: transparent;
   opacity: 1;
   z-index: 0;
   pointer-events: none;
@@ -165,22 +163,7 @@ a:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle at 20% 22%, rgba(255, 255, 255, 0.08), transparent 2.8%),
-                    radial-gradient(circle at 80% 18%, rgba(255, 100, 40, 0.09), transparent 5%),
-                    radial-gradient(circle at 60% 38%, rgba(255, 90, 35, 0.06), transparent 4%),
-                    radial-gradient(circle at 40% 72%, rgba(255, 75, 20, 0.05), transparent 4%);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hero-section::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.08), transparent 3%),
-                    radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.06), transparent 3%),
-                    radial-gradient(circle at 30% 65%, rgba(255, 90, 30, 0.06), transparent 3%),
-                    radial-gradient(circle at 70% 72%, rgba(255, 90, 30, 0.05), transparent 3%);
+  background: transparent;
   opacity: 1;
   z-index: 0;
   pointer-events: none;
