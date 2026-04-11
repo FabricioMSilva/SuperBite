@@ -874,6 +874,7 @@ p {
 .logo-particle {
   position: absolute;
   animation: fall 3s linear infinite, flicker 0.02s ease-in-out infinite alternate;
+  transform: translateX(-50%);
   user-select: none;
   opacity: 0.9;
   filter: drop-shadow(0 0 10px #FF4500) drop-shadow(0 0 20px #FF6347) drop-shadow(0 0 30px #E50914);
@@ -937,7 +938,8 @@ p {
 .laser-beam {
   position: absolute;
   top: -200px;
-  left: 25px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 2px;
   height: 200px;
   background: linear-gradient(to top, transparent, #FF0000, #FFFF00);
