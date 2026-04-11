@@ -806,14 +806,14 @@ p {
   overflow: hidden;
 }
 
-.fire-particle {
+.binary-particle {
   position: absolute;
-  width: 2px;
-  height: 8px;
-  background: linear-gradient(to bottom, #FFF 0%, #FF6B00 30%, #E50914 70%, transparent 100%);
-  border-radius: 1px;
-  box-shadow: 0 0 8px #FF4500, 0 0 16px #FF4500, 0 0 24px #FF4500, 0 0 32px #FF6347;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  color: #FFF;
+  text-shadow: 0 0 8px #FF4500, 0 0 16px #FF4500, 0 0 24px #FF4500, 0 0 32px #FF6347;
   animation: fall 2.5s linear infinite, flicker 0.03s ease-in-out infinite alternate;
+  user-select: none;
 }
 
 @keyframes fall {

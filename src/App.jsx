@@ -11,13 +11,14 @@ function App() {
   const [particles, setParticles] = useState([]);
   const [activeSection, setActiveSection] = useState(null);
 
-  // Generate fire particles
-  const fireParticles = Array.from({ length: 50 }, (_, i) => ({
+  // Generate binary particles
+  const binaryParticles = Array.from({ length: 50 }, (_, i) => ({
     id: i,
     left: Math.random() * 100 + '%',
     delay: Math.random() * 3 + 's',
     size: Math.random() * 6 + 2 + 'px',
-    duration: (Math.random() * 2 + 2) + 's'
+    duration: (Math.random() * 2 + 2) + 's',
+    digit: Math.random() > 0.5 ? '1' : '0'
   }));
 
   const launchMenu = () => {
@@ -55,18 +56,19 @@ function App() {
   return (
     <div className="page-shell">
       <div className="fire-background">
-        {fireParticles.map(particle => (
+        {binaryParticles.map(particle => (
           <div
             key={particle.id}
-            className="fire-particle"
+            className="binary-particle"
             style={{
               left: particle.left,
               animationDelay: particle.delay,
               animationDuration: particle.duration,
-              width: particle.size,
-              height: parseFloat(particle.size) * 4 + 'px'
+              fontSize: particle.size
             }}
-          ></div>
+          >
+            {particle.digit}
+          </div>
         ))}
       </div>
       <AnimatePresence mode="wait">
