@@ -11,6 +11,15 @@ function App() {
   const [particles, setParticles] = useState([]);
   const [activeSection, setActiveSection] = useState(null);
 
+  // Generate fire particles
+  const fireParticles = Array.from({ length: 50 }, (_, i) => ({
+    id: i,
+    left: Math.random() * 100 + '%',
+    delay: Math.random() * 3 + 's',
+    size: Math.random() * 6 + 2 + 'px',
+    duration: (Math.random() * 2 + 2) + 's'
+  }));
+
   const launchMenu = () => {
     const newParticles = Array.from({ length: 22 }, (_, id) => {
       const angle = Math.random() * Math.PI * 2;
@@ -46,26 +55,19 @@ function App() {
   return (
     <div className="page-shell">
       <div className="fire-background">
-        <div className="fire-particle" style={{left: '5%', animationDelay: '0s'}}></div>
-        <div className="fire-particle" style={{left: '15%', animationDelay: '0.3s'}}></div>
-        <div className="fire-particle" style={{left: '25%', animationDelay: '0.6s'}}></div>
-        <div className="fire-particle" style={{left: '35%', animationDelay: '0.9s'}}></div>
-        <div className="fire-particle" style={{left: '45%', animationDelay: '1.2s'}}></div>
-        <div className="fire-particle" style={{left: '55%', animationDelay: '1.5s'}}></div>
-        <div className="fire-particle" style={{left: '65%', animationDelay: '1.8s'}}></div>
-        <div className="fire-particle" style={{left: '75%', animationDelay: '2.1s'}}></div>
-        <div className="fire-particle" style={{left: '85%', animationDelay: '2.4s'}}></div>
-        <div className="fire-particle" style={{left: '95%', animationDelay: '2.7s'}}></div>
-        <div className="fire-particle" style={{left: '10%', animationDelay: '0.1s'}}></div>
-        <div className="fire-particle" style={{left: '20%', animationDelay: '0.4s'}}></div>
-        <div className="fire-particle" style={{left: '30%', animationDelay: '0.7s'}}></div>
-        <div className="fire-particle" style={{left: '40%', animationDelay: '1.0s'}}></div>
-        <div className="fire-particle" style={{left: '50%', animationDelay: '1.3s'}}></div>
-        <div className="fire-particle" style={{left: '60%', animationDelay: '1.6s'}}></div>
-        <div className="fire-particle" style={{left: '70%', animationDelay: '1.9s'}}></div>
-        <div className="fire-particle" style={{left: '80%', animationDelay: '2.2s'}}></div>
-        <div className="fire-particle" style={{left: '90%', animationDelay: '2.5s'}}></div>
-        <div className="fire-particle" style={{left: '2%', animationDelay: '2.8s'}}></div>
+        {fireParticles.map(particle => (
+          <div
+            key={particle.id}
+            className="fire-particle"
+            style={{
+              left: particle.left,
+              animationDelay: particle.delay,
+              animationDuration: particle.duration,
+              width: particle.size,
+              height: parseFloat(particle.size) * 4 + 'px'
+            }}
+          ></div>
+        ))}
       </div>
       <AnimatePresence mode="wait">
         {activeSection === null ? (
