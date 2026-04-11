@@ -109,8 +109,8 @@ a:hover {
 }
 
 .logo-img {
-  width: 100%;
-  max-width: 100%;
+  width: 60%;
+  max-width: 60%;
   height: auto;
   border-radius: 4px;
   filter: drop-shadow(0 0 38px rgba(255, 255, 255, 0.5));
@@ -192,6 +192,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: first baseline;
   gap: var(--spacing-lg);
   position: relative;
   z-index: 1;
@@ -200,7 +201,7 @@ a:hover {
 .eyebrow {
   display: inline-block;
   margin-bottom: 0;
-  margin-top: -8px;
+  margin-top: -108px;
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--primary-red-light);
@@ -214,7 +215,7 @@ a:hover {
 h1 {
   margin: var(--spacing-md) 0;
   font-family: var(--font-title);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem);
   font-weight: 900;
   line-height: 1.15;
   background: var(--gradient-primary);
@@ -244,7 +245,7 @@ p {
   line-height: 1.8;
   color: var(--white-neutral);
   margin: var(--spacing-sm) 0;
-  font-size: 1.05rem;
+  font-size: 0.5rem;
 }
 
 .hero-actions {
