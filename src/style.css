@@ -226,6 +226,41 @@ h1 {
   letter-spacing: -1px;
 }
 
+.animated-title-container {
+  position: relative;
+  height: 3.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--spacing-md) 0;
+}
+
+.animated-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.15;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: blink 2s ease-in-out infinite alternate;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+@keyframes blink {
+  from {
+    opacity: 0.2;
+    text-shadow: 0 0 5px rgba(255, 60, 0, 0.4);
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 25px rgba(255, 60, 0, 1);
+  }
+}
+
 h2 {
   font-family: var(--font-title);
   font-size: clamp(1.8rem, 4vw, 2.5rem);
@@ -246,6 +281,7 @@ p {
   color: var(--white-neutral);
   margin: var(--spacing-sm) 0;
   font-size: 1.05rem;
+  width: 100%;
 }
 
 .hero-actions {

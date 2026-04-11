@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatedTitle } from './AnimatedTitle';
 
 export function Header({ menuOpen, particles, onLaunchMenu, onNavigate }) {
   return (
@@ -12,7 +13,7 @@ export function Header({ menuOpen, particles, onLaunchMenu, onNavigate }) {
           />
         </div>
         <span className="eyebrow">Bem-vindo ao Super Byte</span>
-        <h1>Robótica - Games - Programação - veja como Desenvolvimento Web</h1>
+        <AnimatedTitle />
         <p>
           Inserindo crianças, jovens e adultos no mundo da Tecnologia! Super Byte VR oferece
           cursos de Robótica, Criação de Jogos, Programação, Robotica e criação Site e
