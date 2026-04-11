@@ -45,6 +45,18 @@ function App() {
 
   return (
     <div className="page-shell">
+      <div className="fire-background">
+        <div className="fire-particle" style={{left: '10%', animationDelay: '0s'}}></div>
+        <div className="fire-particle" style={{left: '30%', animationDelay: '1s'}}></div>
+        <div className="fire-particle" style={{left: '50%', animationDelay: '2s'}}></div>
+        <div className="fire-particle" style={{left: '70%', animationDelay: '3s'}}></div>
+        <div className="fire-particle" style={{left: '90%', animationDelay: '4s'}}></div>
+        <div className="fire-particle" style={{left: '20%', animationDelay: '0.5s'}}></div>
+        <div className="fire-particle" style={{left: '40%', animationDelay: '1.5s'}}></div>
+        <div className="fire-particle" style={{left: '60%', animationDelay: '2.5s'}}></div>
+        <div className="fire-particle" style={{left: '80%', animationDelay: '3.5s'}}></div>
+        <div className="fire-particle" style={{left: '5%', animationDelay: '4.5s'}}></div>
+      </div>
       <AnimatePresence mode="wait">
         {activeSection === null ? (
           <div key="header">
