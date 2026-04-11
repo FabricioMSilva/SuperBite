@@ -11,13 +11,13 @@ function App() {
   const [particles, setParticles] = useState([]);
   const [activeSection, setActiveSection] = useState(null);
 
-  // Generate binary particles
-  const binaryParticles = Array.from({ length: 50 }, (_, i) => ({
+  // Generate Matrix-style binary particles
+  const matrixParticles = Array.from({ length: 80 }, (_, i) => ({
     id: i,
-    left: Math.random() * 100 + '%',
-    delay: Math.random() * 3 + 's',
-    size: Math.random() * 6 + 2 + 'px',
-    duration: (Math.random() * 2 + 2) + 's',
+    left: (Math.floor(Math.random() * 25) * 4) + '%', // 25 columns
+    delay: Math.random() * 4 + 's',
+    size: (Math.random() * 20 + 12) + 'px', // Larger sizes 12-32px
+    duration: (Math.random() * 3 + 3) + 's', // 3-6s duration
     digit: Math.random() > 0.5 ? '1' : '0'
   }));
 
@@ -56,7 +56,7 @@ function App() {
   return (
     <div className="page-shell">
       <div className="fire-background">
-        {binaryParticles.map(particle => (
+        {matrixParticles.map(particle => (
           <div
             key={particle.id}
             className="binary-particle"

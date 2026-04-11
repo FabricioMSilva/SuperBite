@@ -810,31 +810,63 @@ p {
   position: absolute;
   font-family: 'Courier New', monospace;
   font-weight: bold;
-  color: #FFF;
-  text-shadow: 0 0 8px #FF4500, 0 0 16px #FF4500, 0 0 24px #FF4500, 0 0 32px #FF6347;
-  animation: fall 2.5s linear infinite, flicker 0.03s ease-in-out infinite alternate;
+  color: #FFFFFF;
+  text-shadow:
+    0 0 5px #FF4500,
+    0 0 10px #FF4500,
+    0 0 15px #FF6347,
+    0 0 20px #FF6347,
+    0 0 25px #E50914,
+    0 0 30px #E50914,
+    0 0 35px #FF3C00;
+  animation: fall 3s linear infinite, flicker 0.02s ease-in-out infinite alternate;
   user-select: none;
+  opacity: 0.9;
 }
 
 @keyframes fall {
   from {
-    transform: translateY(-10vh) translateX(0px) rotate(0deg) scale(1);
+    transform: translateY(-10vh) translateX(0px) scale(1);
     opacity: 1;
   }
-  25% {
-    transform: translateY(25vh) translateX(10px) rotate(90deg) scale(0.9);
+  10% {
+    transform: translateY(10vh) translateX(2px) scale(1);
+    opacity: 0.95;
+  }
+  20% {
+    transform: translateY(20vh) translateX(-1px) scale(0.98);
     opacity: 0.9;
   }
+  30% {
+    transform: translateY(30vh) translateX(3px) scale(0.95);
+    opacity: 0.85;
+  }
+  40% {
+    transform: translateY(40vh) translateX(0px) scale(0.92);
+    opacity: 0.8;
+  }
   50% {
-    transform: translateY(50vh) translateX(-5px) rotate(180deg) scale(0.7);
+    transform: translateY(50vh) translateX(1px) scale(0.88);
+    opacity: 0.75;
+  }
+  60% {
+    transform: translateY(60vh) translateX(-2px) scale(0.84);
     opacity: 0.7;
   }
-  75% {
-    transform: translateY(75vh) translateX(15px) rotate(270deg) scale(0.5);
-    opacity: 0.5;
+  70% {
+    transform: translateY(70vh) translateX(2px) scale(0.8);
+    opacity: 0.65;
+  }
+  80% {
+    transform: translateY(80vh) translateX(0px) scale(0.75);
+    opacity: 0.6;
+  }
+  90% {
+    transform: translateY(90vh) translateX(1px) scale(0.7);
+    opacity: 0.55;
   }
   to {
-    transform: translateY(100vh) translateX(0px) rotate(360deg) scale(0.2);
+    transform: translateY(100vh) translateX(0px) scale(0.6);
     opacity: 0;
   }
 }
