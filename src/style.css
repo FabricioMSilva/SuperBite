@@ -91,7 +91,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: var(--spacing-md);
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
 }
 
 .logo-img {
@@ -123,18 +123,22 @@ a:hover {
   background: var(--gradient-dark);
   border: 1px solid var(--gray-metal);
   box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  margin-bottom: var(--spacing-xl);
+  
   text-align: center;
 }
 
 .hero-content {
-  max-width: 700px;
+  max-width: 800px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
 }
 
 .eyebrow {
   display: inline-block;
-  margin-bottom: var(--spacing-md);
+  margin-bottom: 0;
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--primary-red-light);
@@ -146,16 +150,17 @@ a:hover {
 }
 
 h1 {
-  margin: 0;
+  margin: var(--spacing-md) 0;
   font-family: var(--font-title);
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 1.15;
   background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-shadow: 0 0 30px rgba(229, 9, 20, 0.3);
+  letter-spacing: -1px;
 }
 
 h2 {
@@ -176,7 +181,7 @@ h3 {
 p {
   line-height: 1.8;
   color: var(--white-neutral);
-  margin: var(--spacing-md) 0;
+  margin: var(--spacing-sm) 0;
   font-size: 1.05rem;
 }
 
@@ -185,7 +190,7 @@ p {
   gap: var(--spacing-md);
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: var(--spacing-xl);
+  margin-top: var(--spacing-lg);
 }
 
 /* ============================================
