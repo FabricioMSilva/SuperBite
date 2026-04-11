@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
 import { Cursos } from './components/Cursos';
@@ -10,20 +10,64 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [particles, setParticles] = useState([]);
   const [activeSection, setActiveSection] = useState(null);
+  const [currentLogo, setCurrentLogo] = useState(null);
+  const [spaceshipPosition, setSpaceshipPosition] = useState(50); // percentage
+  const [laserActive, setLaserActive] = useState(false);
+  const [explosion, setExplosion] = useState(null);
 
-  // Generate Matrix-style particles (binary + occasional logos)
-  const matrixParticles = Array.from({ length: 80 }, (_, i) => {
-    const isLogo = Math.random() < 0.025; // 2.5% chance for logo (even less frequent)
-    return {
-      id: i,
-      left: isLogo ? Math.random() * 90 + '% ' : (Math.floor(Math.random() * 25) * 4) + '%', // Random positions for logos, columns for binary
-      delay: Math.random() * 4 + 's',
-      size: isLogo ? (Math.random() * 80 + 60) + 'px' : (Math.random() * 20 + 12) + 'px',
-      duration: (Math.random() * 3 + 3) + 's',
-      type: isLogo ? 'logo' : 'binary',
-      digit: isLogo ? null : (Math.random() > 0.5 ? '1' : '0')
+  // Generate binary particles
+  const binaryParticles = Array.from({ length: 80 }, (_, i) => ({
+    id: i,
+    left: (Math.floor(Math.random() * 25) * 4) + '%',
+    delay: Math.random() * 4 + 's',
+    size: (Math.random() * 20 + 12) + 'px',
+    duration: (Math.random() * 3 + 3) + 's',
+    digit: Math.random() > 0.5 ? '1' : '0'
+  }));
+
+  // Spawn next logo
+  const spawnLogo = () => {
+    const newLogo = {
+      id: Date.now(),
+      left: Math.random() * 80 + 10 + '%', // 10-90%
+      size: (Math.random() * 80 + 60) + 'px',
+      startTime: Date.now()
     };
-  });
+    setCurrentLogo(newLogo);
+    setSpaceshipPosition(parseFloat(newLogo.left)); // Move spaceship under logo
+  };
+
+  // Check logo position
+  useEffect(() => {
+    if (!currentLogo) return;
+
+    const checkPosition = () => {
+      const elapsed = (Date.now() - currentLogo.startTime) / 1000;
+      const duration = 3; // match CSS duration
+      const progress = elapsed / duration;
+
+      if (progress >= 0.6 && !laserActive) { // 60% height
+        setLaserActive(true);
+        setTimeout(() => {
+          setExplosion({ left: currentLogo.left, top: '60%' });
+          setCurrentLogo(null);
+          setLaserActive(false);
+          setTimeout(() => {
+            setExplosion(null);
+            spawnLogo(); // Spawn next logo
+          }, 1000);
+        }, 500); // Laser duration
+      }
+    };
+
+    const interval = setInterval(checkPosition, 100);
+    return () => clearInterval(interval);
+  }, [currentLogo, laserActive]);
+
+  // Initial spawn
+  useEffect(() => {
+    spawnLogo();
+  }, []);
 
   const launchMenu = () => {
     const newParticles = Array.from({ length: 22 }, (_, id) => {
@@ -60,35 +104,61 @@ function App() {
   return (
     <div className="page-shell">
       <div className="fire-background">
-        {matrixParticles.map(particle => (
+        {binaryParticles.map(particle => (
           <div
             key={particle.id}
-            className={particle.type === 'logo' ? 'logo-particle' : 'binary-particle'}
+            className="binary-particle"
             style={{
               left: particle.left,
               animationDelay: particle.delay,
               animationDuration: particle.duration,
-              fontSize: particle.size,
-              width: particle.type === 'logo' ? particle.size : 'auto',
-              height: particle.type === 'logo' ? particle.size : 'auto'
+              fontSize: particle.size
             }}
           >
-            {particle.type === 'binary' ? particle.digit : (
-              <img
-                src="/images/logo/Logo_SuperBite.png"
-                alt="Super Bite Logo"
-                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-              />
-            )}
+            {particle.digit}
           </div>
         ))}
+        {currentLogo && (
+          <div
+            className="logo-particle"
+            style={{
+              left: currentLogo.left,
+              width: currentLogo.size,
+              height: currentLogo.size,
+              animation: 'fall 3s linear infinite'
+            }}
+          >
+            <img
+              src="/images/logo/Logo_SuperBite.png"
+              alt="Super Bite Logo"
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+            />
+          </div>
+        )}
+        {explosion && (
+          <div
+            className="explosion"
+            style={{
+              left: explosion.left,
+              top: explosion.top
+            }}
+          >
+            💥
+          </div>
+        )}
       </div>
       <div className="spaceship-container">
-        <div className="spaceship">
+        <div
+          className="spaceship"
+          style={{
+            left: spaceshipPosition + '%',
+            animation: laserActive ? 'none' : 'spaceship-move 8s ease-in-out infinite'
+          }}
+        >
           <div className="spaceship-body"></div>
           <div className="spaceship-wing"></div>
           <div className="spaceship-cockpit"></div>
-          <div className="laser-beam"></div>
+          <div className={`laser-beam ${laserActive ? 'active' : ''}`}></div>
         </div>
       </div>
       <AnimatePresence mode="wait">
