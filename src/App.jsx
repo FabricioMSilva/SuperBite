@@ -3,15 +3,15 @@ function App() {
     <div className="page-shell">
       {/* HEADER COM LOGO */}
       <header className="header">
-        <div className="logo-section">
-          <img src="/images/logo/Logo_SuperBite.png" alt="Super Byte Logo" className="logo-img" />
-          <div className="logo-text">SUPER BYTE VR</div>
-        </div>
+       
       </header>
 
       {/* HERO SECTION */}
       <header className="hero-section">
-        <div className="hero-content">
+        <div className="hero-content"> <div className="logo-section">
+          <img src="/images/logo/Logo_SuperBite.png" alt="Super Byte Logo" className="logo-img" />
+          
+        </div>
           <span className="eyebrow">Bem-vindo ao Super Byte</span>
           <h1>ROBÓTICA | GAMES | PROGRAMAÇÃO</h1>
           <p>

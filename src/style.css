@@ -89,7 +89,9 @@ a:hover {
 .logo-section {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
 }
 
 .logo-img {
