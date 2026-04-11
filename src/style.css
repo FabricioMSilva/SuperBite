@@ -87,7 +87,7 @@ a:hover {
 }
 
 .logo-section {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-md);
@@ -95,7 +95,7 @@ a:hover {
 }
 
 .logo-img {
-  height: clamp(80px, 20vw, 350px);
+  height: clamp(80px, 20vw, 450px);
   width: auto;
   border-radius: 50%;
   filter: drop-shadow(0 0 12px rgba(229, 9, 20, 0.6));
@@ -123,8 +123,27 @@ a:hover {
   background: var(--gradient-dark);
   border: 1px solid var(--gray-metal);
   box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  
+  margin-bottom: var(--spacing-xl);
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(200px, 40vw, 500px);
+  height: clamp(200px, 40vw, 500px);
+  background-image: url('/images/logo/Logo_SuperBite.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .hero-content {
@@ -134,11 +153,14 @@ a:hover {
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-lg);
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
   display: inline-block;
   margin-bottom: 0;
+  margin-top: -8px;
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--primary-red-light);
