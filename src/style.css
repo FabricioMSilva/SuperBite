@@ -878,3 +878,80 @@ p {
   opacity: 0.9;
   filter: drop-shadow(0 0 10px #FF4500) drop-shadow(0 0 20px #FF6347) drop-shadow(0 0 30px #E50914);
 }
+
+/* ============================================
+   NAVE ESPACIAL
+   ============================================ */
+.spaceship-container {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.spaceship {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: spaceship-move 8s ease-in-out infinite;
+  width: 60px;
+  height: 40px;
+}
+
+.spaceship-body {
+  position: absolute;
+  width: 40px;
+  height: 20px;
+  background: linear-gradient(45deg, #666, #999);
+  border-radius: 50% 50% 20% 20%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.spaceship-wing {
+  position: absolute;
+  top: 5px;
+  left: -10px;
+  width: 60px;
+  height: 10px;
+  background: linear-gradient(45deg, #444, #777);
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.spaceship-cockpit {
+  position: absolute;
+  top: 2px;
+  left: 15px;
+  width: 10px;
+  height: 8px;
+  background: #00FFFF;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #00FFFF;
+}
+
+.laser-beam {
+  position: absolute;
+  top: -200px;
+  left: 25px;
+  width: 2px;
+  height: 200px;
+  background: linear-gradient(to top, transparent, #FF0000, #FFFF00);
+  opacity: 0;
+  animation: laser-fire 4s ease-in-out infinite;
+}
+
+@keyframes spaceship-move {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  25% { transform: translateX(-30%) translateY(-5px); }
+  50% { transform: translateX(-50%) translateY(0); }
+  75% { transform: translateX(-70%) translateY(-5px); }
+}
+
+@keyframes laser-fire {
+  0%, 90%, 100% { opacity: 0; }
+  45%, 55% { opacity: 1; }
+}

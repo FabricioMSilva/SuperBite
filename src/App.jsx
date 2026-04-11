@@ -83,6 +83,14 @@ function App() {
           </div>
         ))}
       </div>
+      <div className="spaceship-container">
+        <div className="spaceship">
+          <div className="spaceship-body"></div>
+          <div className="spaceship-wing"></div>
+          <div className="spaceship-cockpit"></div>
+          <div className="laser-beam"></div>
+        </div>
+      </div>
       <AnimatePresence mode="wait">
         {activeSection === null ? (
           <div key="header">
