@@ -46,16 +46,26 @@ function App() {
   return (
     <div className="page-shell">
       <div className="fire-background">
-        <div className="fire-particle" style={{left: '10%', animationDelay: '0s'}}></div>
-        <div className="fire-particle" style={{left: '30%', animationDelay: '1s'}}></div>
-        <div className="fire-particle" style={{left: '50%', animationDelay: '2s'}}></div>
-        <div className="fire-particle" style={{left: '70%', animationDelay: '3s'}}></div>
-        <div className="fire-particle" style={{left: '90%', animationDelay: '4s'}}></div>
-        <div className="fire-particle" style={{left: '20%', animationDelay: '0.5s'}}></div>
-        <div className="fire-particle" style={{left: '40%', animationDelay: '1.5s'}}></div>
-        <div className="fire-particle" style={{left: '60%', animationDelay: '2.5s'}}></div>
-        <div className="fire-particle" style={{left: '80%', animationDelay: '3.5s'}}></div>
-        <div className="fire-particle" style={{left: '5%', animationDelay: '4.5s'}}></div>
+        <div className="fire-particle" style={{left: '5%', animationDelay: '0s'}}></div>
+        <div className="fire-particle" style={{left: '15%', animationDelay: '0.3s'}}></div>
+        <div className="fire-particle" style={{left: '25%', animationDelay: '0.6s'}}></div>
+        <div className="fire-particle" style={{left: '35%', animationDelay: '0.9s'}}></div>
+        <div className="fire-particle" style={{left: '45%', animationDelay: '1.2s'}}></div>
+        <div className="fire-particle" style={{left: '55%', animationDelay: '1.5s'}}></div>
+        <div className="fire-particle" style={{left: '65%', animationDelay: '1.8s'}}></div>
+        <div className="fire-particle" style={{left: '75%', animationDelay: '2.1s'}}></div>
+        <div className="fire-particle" style={{left: '85%', animationDelay: '2.4s'}}></div>
+        <div className="fire-particle" style={{left: '95%', animationDelay: '2.7s'}}></div>
+        <div className="fire-particle" style={{left: '10%', animationDelay: '0.1s'}}></div>
+        <div className="fire-particle" style={{left: '20%', animationDelay: '0.4s'}}></div>
+        <div className="fire-particle" style={{left: '30%', animationDelay: '0.7s'}}></div>
+        <div className="fire-particle" style={{left: '40%', animationDelay: '1.0s'}}></div>
+        <div className="fire-particle" style={{left: '50%', animationDelay: '1.3s'}}></div>
+        <div className="fire-particle" style={{left: '60%', animationDelay: '1.6s'}}></div>
+        <div className="fire-particle" style={{left: '70%', animationDelay: '1.9s'}}></div>
+        <div className="fire-particle" style={{left: '80%', animationDelay: '2.2s'}}></div>
+        <div className="fire-particle" style={{left: '90%', animationDelay: '2.5s'}}></div>
+        <div className="fire-particle" style={{left: '2%', animationDelay: '2.8s'}}></div>
       </div>
       <AnimatePresence mode="wait">
         {activeSection === null ? (
