@@ -4,7 +4,7 @@ function App() {
       {/* HEADER COM LOGO */}
       <header className="header">
         <div className="logo-section">
-          <img src="/logo/Logo_SuperBite.png" alt="Super Byte Logo" className="logo-img" />
+          <img src="/images/logo/Logo_SuperBite.png" alt="Super Byte Logo" className="logo-img" />
           <div className="logo-text">SUPER BYTE VR</div>
         </div>
       </header>
@@ -32,22 +32,22 @@ function App() {
           <p>Confira os melhores trabalhos e momentos dos nossos criadores em desenvolvimento:</p>
           <div className="gallery">
             <div className="gallery-item">
-              <img src="/fotosdoinstagram/foto1.jpg" alt="Prato 1" onError={(e) => e.target.style.display = 'none'} />
+              <img src="/images/fotosdoinstagram/foto1.jpg" alt="Prato 1" onError={(e) => e.target.style.display = 'none'} />
             </div>
             <div className="gallery-item">
-              <img src="/fotosdoinstagram/foto2.jpg" alt="Prato 2" onError={(e) => e.target.style.display = 'none'} />
+              <img src="/images/fotosdoinstagram/foto2.jpg" alt="Prato 2" onError={(e) => e.target.style.display = 'none'} />
             </div>
             <div className="gallery-item">
-              <img src="/fotosdoinstagram/foto3.jpg" alt="Prato 3" onError={(e) => e.target.style.display = 'none'} />
+              <img src="/images/fotosdoinstagram/foto3.jpg" alt="Prato 3" onError={(e) => e.target.style.display = 'none'} />
             </div>
             <div className="gallery-item">
-              <img src="/fotosdoinstagram/foto4.jpg" alt="Prato 4" onError={(e) => e.target.style.display = 'none'} />
+              <img src="/images/fotosdoinstagram/foto4.jpg" alt="Prato 4" onError={(e) => e.target.style.display = 'none'} />
             </div>
             <div className="gallery-item">
-              <img src="/fotosdoinstagram/foto5.jpg" alt="Prato 5" onError={(e) => e.target.style.display = 'none'} />
+              <img src="/images/fotosdoinstagram/foto5.jpg" alt="Prato 5" onError={(e) => e.target.style.display = 'none'} />
             </div>
             <div className="gallery-item">
-              <img src="/fotosdoinstagram/foto6.jpg" alt="Prato 6" onError={(e) => e.target.style.display = 'none'} />
+              <img src="/images/fotosdoinstagram/foto6.jpg" alt="Prato 6" onError={(e) => e.target.style.display = 'none'} />
             </div>
           </div>
           <p style={{ marginTop: '32px', textAlign: 'center', fontSize: '0.9rem' }}>
