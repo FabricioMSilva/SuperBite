@@ -49,8 +49,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  background-color: var(--black-deep);
-  background-image: var(--gradient-dark);
+  background-color: var(--primary-red);
   color: var(--white-neutral);
   line-height: 1.6;
 }
