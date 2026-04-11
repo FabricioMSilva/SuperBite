@@ -90,27 +90,27 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(180px, 18vw, 260px);
-  height: clamp(180px, 18vw, 260px);
+  width: clamp(170px, 18vw, 260px);
+  height: clamp(170px, 18vw, 260px);
   margin: 0 auto var(--spacing-md);
   border-radius: 50%;
-  background: radial-gradient(circle at top, rgba(229, 9, 20, 0.95), #a00710 60%, #610000 100%);
-  border: 3px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 0 40px rgba(229, 9, 20, 0.35), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  background: radial-gradient(circle at top, #ff4530, #c40210 40%, #6b0000 100%);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 70px rgba(229, 9, 20, 0.35), inset 0 0 28px rgba(255, 255, 255, 0.08);
   position: relative;
   z-index: 1;
 }
 
 .logo-img {
-  width: 65%;
+  width: 60%;
   height: auto;
   border-radius: 50%;
-  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4));
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.4));
   transition: all 0.3s ease;
 }
 
 .logo-img:hover {
-  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.6));
+  filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.55));
   transform: scale(1.05);
 }
 
@@ -126,10 +126,10 @@ a:hover {
 
 .hero-section {
   padding: var(--spacing-xxl) var(--spacing-lg);
-  border-radius: 32px;
-  background: var(--gradient-dark);
-  border: 1px solid var(--gray-metal);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 40px;
+  background: radial-gradient(circle at top, rgba(255, 70, 40, 0.14), transparent 35%), linear-gradient(180deg, rgba(17, 17, 17, 0.96), rgba(10, 10, 10, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
   margin-bottom: var(--spacing-xl);
   text-align: center;
   position: relative;
@@ -139,16 +139,11 @@ a:hover {
 .hero-section::before {
   content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(200px, 40vw, 500px);
-  height: clamp(200px, 40vw, 500px);
-  background-image: url('/images/logo/Logo_SuperBite.png');
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  opacity: 0.35;
+  inset: 0;
+  background: radial-gradient(circle at 50% 10%, rgba(255, 90, 40, 0.24), transparent 25%),
+              radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 12%),
+              radial-gradient(circle at 80% 15%, rgba(255, 80, 20, 0.12), transparent 10%);
+  opacity: 1;
   z-index: 0;
   pointer-events: none;
 }
